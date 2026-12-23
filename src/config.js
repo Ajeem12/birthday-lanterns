@@ -1,7 +1,7 @@
 // Everything personal lives here. Edit this file only.
 const CONFIG = {
   name: 'Shabana',
-  from: 'Always yours, Azeem',
+  from: 'Always yours, Error',
   birthday: '2005-01-01', // her birthday (YYYY-MM-DD)
   together: '2026-01-26T00:00:00', // the day you first talked
   wishes: [
