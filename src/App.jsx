@@ -3,6 +3,10 @@ import CONFIG from './config'
 import Sky from './Sky'
 import Counter from './Counter'
 import FirstChat from './FirstChat'
+import OpenWhen from './OpenWhen'
+import Stars from './Stars'
+import Quiz from './Quiz'
+import { useCountdown, parts } from './useCountdown'
 import { ageLine } from './age'
 import * as audio from './audio'
 import { buzz, setHaptics } from './haptics'
@@ -13,7 +17,10 @@ export default function App() {
   const [opened, setOpened] = useState(false)
   const [sound, setSound] = useState(true)
   const [out, setOut] = useState(false)
-  const age = useMemo(() => ageLine(CONFIG.birthday), [])
+  const left = useCountdown(CONFIG.unlockAt)
+  const locked = left > 0
+  // Recalculated when the lock lifts, so a page left open at midnight shows the right line.
+  const age = useMemo(() => ageLine(CONFIG.birthday), [locked])
 
   // Keep the page still behind the opening screen.
   useEffect(() => {
@@ -45,6 +52,18 @@ export default function App() {
     if (next) buzz(15)
   }
 
+  // Small feedback for the games, and a bigger one when she finishes.
+  function chime() {
+    if (soundRef.current) audio.pop()
+    buzz(20)
+  }
+
+  function celebrate() {
+    if (soundRef.current) audio.melody()
+    buzz([60, 40, 60, 40, 180])
+    sky.current?.fireworks()
+  }
+
   function toggleCandle() {
     const next = !out
     setOut(next)
@@ -52,6 +71,7 @@ export default function App() {
       if (soundRef.current) audio.blow()
       buzz([70, 40, 70, 40, 240])
       sky.current?.burst(26)
+      sky.current?.fireworks()
     }
   }
 
@@ -63,10 +83,26 @@ export default function App() {
         <div className="gate-inner">
           <p className="gate-small">A little something for</p>
           <p className="gate-name">{CONFIG.name}</p>
-          <button className="wish-btn" type="button" onClick={open} tabIndex={opened ? -1 : 0}>
-            Tap to open
-          </button>
-          <p className="hint">Turn your volume up. There is a surprise with sound.</p>
+          {locked ? (
+            <>
+              <ul className="count" aria-label="Time left until your surprise opens">
+                {parts(left).map(([n, label]) => (
+                  <li key={label}>
+                    <strong>{String(n).padStart(2, '0')}</strong>
+                    <small>{label}</small>
+                  </li>
+                ))}
+              </ul>
+              <p className="hint">Not yet. Come back at midnight.</p>
+            </>
+          ) : (
+            <>
+              <button className="wish-btn" type="button" onClick={open} tabIndex={opened ? -1 : 0}>
+                Tap to open
+              </button>
+              <p className="hint">Turn your volume up. There is a surprise with sound.</p>
+            </>
+          )}
         </div>
       </div>
 
@@ -123,6 +159,10 @@ export default function App() {
           </div>
         </section>
 
+        <Stars onFind={chime} onDone={celebrate} />
+
+        <Quiz onRight={chime} onWrong={() => buzz([80, 50, 80])} onDone={celebrate} />
+
         <section className="letter" aria-labelledby="letterH">
           <div className="wrap">
             <article className="paper">
@@ -134,6 +174,13 @@ export default function App() {
             </article>
           </div>
         </section>
+
+        <OpenWhen
+          onOpen={() => {
+            if (soundRef.current) audio.pop()
+            buzz(25)
+          }}
+        />
 
         <section className="finale" aria-labelledby="finH">
           <div className="wrap">

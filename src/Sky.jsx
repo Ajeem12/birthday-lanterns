@@ -14,6 +14,7 @@ const Sky = forwardRef(function Sky({ wishes, onRelease }, ref) {
     tap: (x, y) => api.current.tap?.(x, y),
     launch: () => api.current.launch?.(),
     burst: (n) => api.current.burst?.(n),
+    fireworks: () => api.current.fireworks?.(),
   }))
 
   useEffect(() => {
@@ -23,6 +24,7 @@ const Sky = forwardRef(function Sky({ wishes, onRelease }, ref) {
     let H = 0
     let stars = []
     let lanterns = []
+    let sparks = []
     let wishIdx = 0
     let raf = 0
     let last = 0
@@ -82,6 +84,25 @@ const Sky = forwardRef(function Sky({ wishes, onRelease }, ref) {
       }
     }
 
+    // A heart made of sparks.
+    function heart(x, y, hue) {
+      const k = Math.min(W, H) / 110
+      for (let i = 0; i < 70; i++) {
+        const a = (i / 70) * 6.283
+        const hx = 16 * Math.sin(a) ** 3
+        const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))
+        sparks.push({ x, y, vx: hx * k, vy: hy * k, hue, life: 2.2 })
+      }
+    }
+
+    api.current.fireworks = () => {
+      if (reduced) return
+      const shots = [[0.5, 0.32, 345], [0.22, 0.22, 35], [0.78, 0.24, 20], [0.35, 0.55, 320], [0.68, 0.5, 45]]
+      shots.forEach(([fx, fy, hue], i) =>
+        timers.push(setTimeout(() => heart(W * fx, H * fy, hue), i * 550))
+      )
+    }
+
     function drawLantern(l, t) {
       const w = l.w
       const h = w * 1.25
@@ -139,6 +160,12 @@ const Sky = forwardRef(function Sky({ wishes, onRelease }, ref) {
         cx.fill()
       }
       for (const l of lanterns) drawLantern(l, t)
+      for (const p of sparks) {
+        cx.fillStyle = `hsla(${p.hue},100%,68%,${Math.min(1, p.life)})`
+        cx.beginPath()
+        cx.arc(p.x, p.y, 2.2, 0, 6.283)
+        cx.fill()
+      }
     }
 
     function frame(ts) {
@@ -157,6 +184,16 @@ const Sky = forwardRef(function Sky({ wishes, onRelease }, ref) {
           }
         }
       }
+      // Sparks fly out fast, slow down, then drift down as they fade.
+      const drag = Math.exp(-2 * dt)
+      for (const p of sparks) {
+        p.x += p.vx * 2 * dt
+        p.y += p.vy * 2 * dt + (2.2 - p.life) * 14 * dt
+        p.vx *= drag
+        p.vy *= drag
+        p.life -= dt
+      }
+      sparks = sparks.filter((p) => p.life > 0)
       draw(clock)
       raf = requestAnimationFrame(frame)
     }

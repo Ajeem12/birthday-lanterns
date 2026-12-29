@@ -18,3 +18,7 @@ Change the name, dates, reasons and letter in `src/config.js`. Nothing else need
   which is why the page opens with a "Tap to open" screen.
 - Vibration works on most Android phones. iPhones (Safari) do not support it, so it does nothing there.
 - On iPhone, turn the silent switch off or the sound may stay muted.
+
+## Countdown lock
+The site opens at `unlockAt` in `src/config.js` (the viewer's local time).
+To test before then, add `?preview` to the end of the URL. Do not send her that link.

@@ -87,3 +87,32 @@ main{position:relative;z-index:1}
 .foot{margin-top:46px;font-size:.875rem;color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Countdown lock */
+.count{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.count li{min-width:68px;padding:12px 6px;border-top:1px solid color-mix(in srgb,var(--ember) 50%,transparent)}
+.count strong{display:block;font:400 2.4rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ember)}
+.count small{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* Open when */
+.openwhen{padding:clamp(40px,8vw,88px) 0}
+.openwhen h2{font-size:clamp(1.8rem,5vw,3rem)}
+.openwhen ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:24px 0 0;padding:0;list-style:none;align-items:start}
+.env{display:flex;flex-direction:column;gap:10px;width:100%;min-height:110px;justify-content:center;text-align:left;padding:20px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ember) 34%,transparent);background:color-mix(in srgb,var(--ember) 10%,var(--night));cursor:pointer}
+.env .t{font:italic 400 1.6rem/1.2 var(--display)}
+.env.on{background:var(--paper);color:var(--paper-ink)}
+.env .msg{font:400 1.2rem/1.4 var(--display)}
+
+/* Stars and quiz */
+.stars,.quiz{padding:clamp(40px,8vw,88px) 0;text-align:center}
+.stars h2,.quiz h2{font-size:clamp(1.8rem,5vw,3rem)}
+.star-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:420px;margin:24px auto 0}
+.star{width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;font-size:2rem;line-height:1;color:color-mix(in srgb,var(--ink) 30%,transparent);transition:color .3s,transform .2s,text-shadow .3s}
+.star.lit{color:var(--ember);text-shadow:0 0 16px var(--ember)}
+.star.now{transform:scale(1.35)}
+.star-text{min-height:2.8em;margin:20px 0 0;font:italic 400 clamp(1.5rem,5vw,2rem)/1.3 var(--display)}
+.win{margin:20px auto 0;max-width:24em;font:italic 400 clamp(1.6rem,5vw,2.2rem)/1.25 var(--display);color:var(--ember)}
+.q{margin:12px 0 20px;font:400 clamp(1.5rem,5vw,2rem)/1.25 var(--display)}
+.opts{display:flex;flex-direction:column;gap:10px;max-width:420px;margin-inline:auto}
+.opt{padding:14px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ember) 45%,transparent);background:color-mix(in srgb,var(--ember) 12%,var(--night));cursor:pointer}
+.opt.no{opacity:.35;text-decoration:line-through;cursor:default}
