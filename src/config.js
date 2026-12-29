@@ -1,6 +1,5 @@
 // Everything personal lives here. Edit this file only.
 const CONFIG = {
-<<<<<<< HEAD
   name: "Shabana",
   from: "Always yours, Error",
   birthday: "2005-01-01", // her birthday (YYYY-MM-DD)
@@ -80,12 +79,12 @@ const CONFIG = {
     },
   ],
   quizReward: "You passed. Your prize is me, with no return and no exchange.",
-=======
+
   name: 'Shabana',
   from: 'Always yours, Error',
   birthday: '2005-01-01', // her birthday (YYYY-MM-DD)
   together: '2026-01-26T00:00:00', // the day you first talked
->>>>>>> 59e0fdb866b77f9c7da089693a6a8034cca57d39
+
   wishes: [
     "more laughter",
     "chai with you",
